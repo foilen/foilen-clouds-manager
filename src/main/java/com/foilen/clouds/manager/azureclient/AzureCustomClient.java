@@ -134,7 +134,7 @@ public class AzureCustomClient extends AbstractBasics {
         HttpHeaders headers = new HttpHeaders();
         headers.setBearerAuth(cloudAzureService.getTokenManagement());
         try {
-            var uri = UriComponentsBuilder.fromHttpUrl(url)
+            var uri = UriComponentsBuilder.fromUriString(url)
                     .uriVariables(uriVariables)
                     .queryParam("api-version", apiVersion)
                     .toUriString();
@@ -151,7 +151,7 @@ public class AzureCustomClient extends AbstractBasics {
         HttpHeaders headers = new HttpHeaders();
         headers.setBearerAuth(cloudAzureService.getTokenManagement());
         try {
-            var uri = UriComponentsBuilder.fromHttpUrl(url)
+            var uri = UriComponentsBuilder.fromUriString(url)
                     .uriVariables(uriVariables)
                     .queryParam("api-version", apiVersion)
                     .toUriString();

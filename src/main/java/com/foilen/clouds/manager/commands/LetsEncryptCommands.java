@@ -19,14 +19,14 @@ import com.foilen.clouds.manager.services.model.SecretStore;
 import com.foilen.smalltools.tools.DirectoryTools;
 import com.foilen.smalltools.tools.FileTools;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.shell.standard.ShellComponent;
-import org.springframework.shell.standard.ShellMethod;
-import org.springframework.shell.standard.ShellOption;
+import org.springframework.shell.core.command.annotation.Command;
+import org.springframework.shell.core.command.annotation.Option;
+import org.springframework.stereotype.Component;
 
 import java.util.Map;
 import java.util.Optional;
 
-@ShellComponent
+@Component
 public class LetsEncryptCommands {
 
     @Autowired
@@ -36,13 +36,13 @@ public class LetsEncryptCommands {
     @Autowired
     private LetsEncryptService letsEncryptService;
 
-    @ShellMethod("Update the Let's Encrypt in local files")
+    @Command(description = "Update the Let's Encrypt in local files")
     public void letsEncryptFile(
-            @ShellOption String domain,
-            @ShellOption String contactEmail,
-            @ShellOption String azureDnsZoneId,
-            @ShellOption String outDirectory,
-            @ShellOption(defaultValue = "false") boolean staging
+            @Option String domain,
+            @Option String contactEmail,
+            @Option String azureDnsZoneId,
+            @Option String outDirectory,
+            @Option(defaultValue = "false") boolean staging
     ) {
 
         String secretNamespace = domain + (staging ? "-staging" : "");
@@ -80,14 +80,14 @@ public class LetsEncryptCommands {
 
     }
 
-    @ShellMethod("Update the Let's Encrypt certificate")
+    @Command(description = "Update the Let's Encrypt certificate")
     public void letsEncryptUpdate(
-            @ShellOption String domain,
-            @ShellOption String contactEmail,
-            @ShellOption String azureDnsZoneId,
-            @ShellOption String azureKeyVaultId,
-            @ShellOption(defaultValue = ShellOption.NULL) String azureWebappId,
-            @ShellOption(defaultValue = "false") boolean staging
+            @Option String domain,
+            @Option String contactEmail,
+            @Option String azureDnsZoneId,
+            @Option String azureKeyVaultId,
+            @Option String azureWebappId,
+            @Option(defaultValue = "false") boolean staging
     ) {
 
         Optional<DnsZone> dnsZone = cloudAzureService.dnsFindById(azureDnsZoneId);

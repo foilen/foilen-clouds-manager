@@ -48,8 +48,8 @@ public class LetsEncryptService extends AbstractBasics {
 
     private String getChallengeErrorDetails(Challenge challenge) {
         logger.info("getChallengeErrorDetails: {}", challenge);
-        if (challenge != null && challenge.getError() != null) {
-            return challenge.getError().getDetail();
+        if (challenge != null && challenge.getError().isPresent()) {
+            return challenge.getError().get().getDetail().orElse("no details");
         }
         return "no details";
     }
@@ -135,7 +135,7 @@ public class LetsEncryptService extends AbstractBasics {
                 List<String> availableChallenges = new ArrayList<>();
                 for (Authorization auth : order.getAuthorizations()) {
                     auth.getChallenges().stream().map(Challenge::getType).forEach(availableChallenges::add);
-                    dnsChallenge = auth.findChallenge(Dns01Challenge.TYPE);
+                    dnsChallenge = auth.findChallenge(Dns01Challenge.class).orElse(null);
                 }
                 if (dnsChallenge == null) {
                     throw new CliException("DNS Challenge not found for " + domainName + " ; Available challenges are: [" + Joiner.on(", ").join(availableChallenges) + "]");
@@ -184,7 +184,7 @@ public class LetsEncryptService extends AbstractBasics {
                     ThreadTools.sleep(5 * 1000); // 5 secs
 
                     logger.info("Updating the status");
-                    dnsChallenge.update();
+                    dnsChallenge.fetch();
 
                     logger.info("Current status: {}", dnsChallenge.getStatus());
                 }
@@ -211,7 +211,7 @@ public class LetsEncryptService extends AbstractBasics {
                     ThreadTools.sleep(10 * 1000); // 10 secs
                     try {
                         logger.info("Updating the status");
-                        order.update();
+                        order.fetch();
                     } catch (AcmeException e) {
                         logger.error("Problem updating the order status", e);
                         throw new CliException("Problem updating the order status", e);

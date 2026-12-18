@@ -9,25 +9,25 @@
  */
 package com.foilen.clouds.manager.services;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 public class AzureUtilsTest {
 
     @Test
     public void getAzIdDetails_1() {
         var details = AzureUtils.getAzIdDetails("/subscriptions/mySubId/resourceGroups/myRG/providers/Microsoft.Web/sites/myName/config");
-        Assert.assertEquals("mySubId", details.getSubscriptionId());
-        Assert.assertEquals("myRG", details.getResourceGroupName());
-        Assert.assertEquals("myName", details.getName());
+        Assertions.assertEquals("mySubId", details.getSubscriptionId());
+        Assertions.assertEquals("myRG", details.getResourceGroupName());
+        Assertions.assertEquals("myName", details.getName());
     }
 
     @Test
 
     public void getAzIdDetails_2() {
         var details = AzureUtils.getAzIdDetails("/subscriptions/mySubId/resourceGroups/myRG/providers/Microsoft.Web/sites/myName");
-        Assert.assertEquals("mySubId", details.getSubscriptionId());
-        Assert.assertEquals("myRG", details.getResourceGroupName());
-        Assert.assertEquals("myName", details.getName());
+        Assertions.assertEquals("mySubId", details.getSubscriptionId());
+        Assertions.assertEquals("myRG", details.getResourceGroupName());
+        Assertions.assertEquals("myName", details.getName());
     }
 }

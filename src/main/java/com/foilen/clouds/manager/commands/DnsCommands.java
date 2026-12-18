@@ -17,15 +17,16 @@ import com.foilen.smalltools.tools.AbstractBasics;
 import com.foilen.smalltools.tools.JsonTools;
 import com.google.common.base.Strings;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.shell.standard.ShellComponent;
-import org.springframework.shell.standard.ShellMethod;
-import org.springframework.shell.standard.ShellOption;
+import org.springframework.shell.core.command.annotation.Argument;
+import org.springframework.shell.core.command.annotation.Command;
+import org.springframework.shell.core.command.annotation.Option;
+import org.springframework.stereotype.Component;
 import org.xbill.DNS.*;
 
 import java.lang.reflect.Field;
 import java.util.*;
 
-@ShellComponent
+@Component
 public class DnsCommands extends AbstractBasics {
 
     @Autowired
@@ -39,11 +40,11 @@ public class DnsCommands extends AbstractBasics {
         }
     }
 
-    @ShellMethod("Look the current DNS entries for a hostname with common sub-domains")
+    @Command(description = "Look the current DNS entries for a hostname with common sub-domains")
     public void dnsQuery(
-            String hostname,
-            @ShellOption(defaultValue = ShellOption.NULL) String moreSubDomains,
-            @ShellOption(defaultValue = ShellOption.NULL) String usingDnsServer
+            @Argument(index = 0) String hostname,
+            @Option String moreSubDomains,
+            @Option String usingDnsServer
     ) {
 
         List<RawDnsEntry> dnsEntries = listRawDnsEntries(hostname, moreSubDomains, usingDnsServer);

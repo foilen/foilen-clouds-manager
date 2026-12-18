@@ -17,25 +17,25 @@ import com.foilen.smalltools.tools.InternetTools;
 import com.foilen.smalltools.tools.StringTools;
 import com.foilen.smalltools.tools.ThreadTools;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.shell.standard.ShellComponent;
-import org.springframework.shell.standard.ShellMethod;
-import org.springframework.shell.standard.ShellOption;
+import org.springframework.shell.core.command.annotation.Command;
+import org.springframework.shell.core.command.annotation.Option;
+import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@ShellComponent
+@Component
 public class DigitalOceanCommands {
 
     @Autowired
     private CloudDigitalOceanService cloudDigitalOceanService;
 
-    @ShellMethod("Set the IP of a DNS Zone entry")
+    @Command(description = "Set the IP of a DNS Zone entry")
     public void digitalOceanDnsZoneEntryUpdate(
-            @ShellOption String dnsZoneName,
-            @ShellOption String hostname,
-            @ShellOption(defaultValue = ShellOption.NULL, help = "The IP to set or it will get the public IP of the current machine") String ip,
-            @ShellOption(defaultValue = "false") boolean keepAlive
+            @Option String dnsZoneName,
+            @Option String hostname,
+            @Option(description = "The IP to set or it will get the public IP of the current machine") String ip,
+            @Option(defaultValue = "false") boolean keepAlive
     ) {
 
         if (keepAlive && ip != null) {

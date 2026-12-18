@@ -1,7 +1,7 @@
 plugins {
-    id "com.github.ben-manes.versions" version "0.46.0"
-    id 'io.spring.dependency-management' version "1.1.0"
-    id 'org.springframework.boot' version "2.7.9"
+    id "io.github.ben-manes.versions" version "0.67.0"
+    id 'io.spring.dependency-management' version "1.1.7"
+    id 'org.springframework.boot' version "4.2.1"
 }
 
 apply plugin: 'java'
@@ -15,41 +15,41 @@ repositories {
     mavenCentral()
 }
 
-sourceCompatibility = 11
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
 
 dependencies {
     implementation "com.fasterxml.jackson.core:jackson-databind"
-    implementation "com.foilen:database-tools:1.1.0"
-    implementation "com.foilen:jl-smalltools-bouncycastle:2.4.0"
-    implementation "com.foilen:jl-smalltools-spring:2.4.0"
-    implementation "com.google.guava:guava:31.1-jre"
-    implementation "dnsjava:dnsjava:3.5.2"
-    implementation "javax.xml.bind:jaxb-api"
-    implementation "com.jcraft:jsch:0.1.55"
+    implementation "com.foilen:database-tools:1.3.0"
+    implementation "com.foilen:jl-smalltools-bouncycastle:4.5.0"
+    implementation "com.foilen:jl-smalltools-spring:4.5.0"
+    implementation "com.google.guava:guava:33.8.0-jre"
+    implementation "dnsjava:dnsjava:3.7.1"
     implementation "org.apache.commons:commons-lang3"
-    implementation "org.apache.httpcomponents:httpclient"
+    implementation "org.apache.httpcomponents:httpclient:4.5.14"
     implementation "org.freemarker:freemarker"
-    implementation "org.jsoup:jsoup:1.15.3"
-    implementation "org.shredzone.acme4j:acme4j-client:2.15"
-    implementation "org.shredzone.acme4j:acme4j-utils:2.15"
+    implementation "org.jsoup:jsoup:1.24.1"
+    implementation "org.shredzone.acme4j:acme4j-client:5.1.0"
     implementation "org.springframework.data:spring-data-jpa"
-    implementation "org.springframework.shell:spring-shell-starter:2.0.1.RELEASE"
+    implementation "org.springframework.shell:spring-shell-starter:4.0.4"
     implementation "org.springframework:spring-web"
 
     // Microsoft Azure
-    implementation 'com.azure:azure-identity:1.8.0'
-    implementation 'com.azure:azure-storage-file-share:12.16.2'
-    implementation "com.azure.resourcemanager:azure-resourcemanager:2.23.0"
-    implementation "com.azure.resourcemanager:azure-resourcemanager-mariadb:1.0.0-beta.2"
+    implementation 'com.azure:azure-identity:1.19.1'
+    implementation 'com.azure:azure-storage-file-share:12.33.3'
+    implementation "com.azure.resourcemanager:azure-resourcemanager:2.67.0"
+    implementation "com.azure.resourcemanager:azure-resourcemanager-mariadb:1.0.0"
 
-    testImplementation "junit:junit"
     testImplementation "org.springframework.boot:spring-boot-starter-test"
 }
 
 bootJar {
-    classifier = 'boot'
+    archiveClassifier = 'boot'
 }
 
 test {
-    useJUnit()
+    useJUnitPlatform()
 }

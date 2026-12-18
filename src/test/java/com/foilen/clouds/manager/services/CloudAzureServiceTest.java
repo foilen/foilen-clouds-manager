@@ -17,8 +17,8 @@ import com.foilen.clouds.manager.services.model.json.AzProfileDetails;
 import com.foilen.clouds.manager.services.model.manageconfig.ManageContext;
 import com.foilen.smalltools.test.asserts.AssertTools;
 import com.foilen.smalltools.tools.ResourceTools;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.io.File;
 import java.nio.file.Files;
@@ -238,13 +238,13 @@ public class CloudAzureServiceTest {
 
     @Test
     public void testDnsSubDomain() {
-        Assert.assertEquals("@", CloudAzureService.dnsSubDomain("foilen.com", "foilen.com"));
-        Assert.assertEquals("abc", CloudAzureService.dnsSubDomain("foilen.com", "abc.foilen.com"));
-        Assert.assertEquals("zzzzzz._domainkey", CloudAzureService.dnsSubDomain("foilen.com", "zzzzzz._domainkey.foilen.com"));
-        Assert.assertEquals(null, CloudAzureService.dnsSubDomain("foilen.com", "test.another.com"));
-        Assert.assertEquals(null, CloudAzureService.dnsSubDomain("foilen.com", "aaaaaa.com"));
-        Assert.assertEquals(null, CloudAzureService.dnsSubDomain("foilen.com", "en.com"));
-        Assert.assertEquals(null, CloudAzureService.dnsSubDomain("foilen.com", "somethingfoilen.com"));
+        Assertions.assertEquals("@", CloudAzureService.dnsSubDomain("foilen.com", "foilen.com"));
+        Assertions.assertEquals("abc", CloudAzureService.dnsSubDomain("foilen.com", "abc.foilen.com"));
+        Assertions.assertEquals("zzzzzz._domainkey", CloudAzureService.dnsSubDomain("foilen.com", "zzzzzz._domainkey.foilen.com"));
+        Assertions.assertEquals(null, CloudAzureService.dnsSubDomain("foilen.com", "test.another.com"));
+        Assertions.assertEquals(null, CloudAzureService.dnsSubDomain("foilen.com", "aaaaaa.com"));
+        Assertions.assertEquals(null, CloudAzureService.dnsSubDomain("foilen.com", "en.com"));
+        Assertions.assertEquals(null, CloudAzureService.dnsSubDomain("foilen.com", "somethingfoilen.com"));
     }
 
     @Test

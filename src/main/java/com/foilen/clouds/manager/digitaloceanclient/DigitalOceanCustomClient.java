@@ -108,7 +108,7 @@ public class DigitalOceanCustomClient extends AbstractBasics {
         HttpHeaders headers = new HttpHeaders();
         headers.setBearerAuth(digitalOceanToken);
         try {
-            var uri = UriComponentsBuilder.fromHttpUrl(url)
+            var uri = UriComponentsBuilder.fromUriString(url)
                     .uriVariables(uriVariables)
                     .queryParams(queryParamMultimap)
                     .toUriString();
@@ -125,7 +125,7 @@ public class DigitalOceanCustomClient extends AbstractBasics {
         HttpHeaders headers = new HttpHeaders();
         headers.setBearerAuth(digitalOceanToken);
         try {
-            var uri = UriComponentsBuilder.fromHttpUrl(url)
+            var uri = UriComponentsBuilder.fromUriString(url)
                     .uriVariables(uriVariables)
                     .toUriString();
             R body = restTemplate.exchange(RequestEntity.delete(new URI(uri)).headers(headers).build(), responseType)
@@ -145,7 +145,7 @@ public class DigitalOceanCustomClient extends AbstractBasics {
         HttpHeaders headers = new HttpHeaders();
         headers.setBearerAuth(digitalOceanToken);
         try {
-            var uri = UriComponentsBuilder.fromHttpUrl(url)
+            var uri = UriComponentsBuilder.fromUriString(url)
                     .uriVariables(uriVariables)
                     .toUriString();
             return restTemplate.exchange(RequestEntity.post(new URI(uri)).headers(headers).body(data), responseType)

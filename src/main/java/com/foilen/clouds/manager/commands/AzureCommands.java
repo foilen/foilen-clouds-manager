@@ -18,26 +18,26 @@ import com.foilen.smalltools.tools.InternetTools;
 import com.foilen.smalltools.tools.StringTools;
 import com.foilen.smalltools.tools.ThreadTools;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.shell.standard.ShellComponent;
-import org.springframework.shell.standard.ShellMethod;
-import org.springframework.shell.standard.ShellOption;
+import org.springframework.shell.core.command.annotation.Command;
+import org.springframework.shell.core.command.annotation.Option;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Optional;
 
-@ShellComponent
+@Component
 public class AzureCommands {
 
     @Autowired
     private CloudAzureService cloudAzureService;
 
-    @ShellMethod("Set the IP of a DNS Zone entry")
+    @Command(description = "Set the IP of a DNS Zone entry")
     public void azureDnsZoneEntryUpdate(
-            @ShellOption String resourceGroupName,
-            @ShellOption String dnsZoneName,
-            @ShellOption String hostname,
-            @ShellOption(defaultValue = ShellOption.NULL, help = "The IP to set or it will get the public IP of the current machine") String ip,
-            @ShellOption(defaultValue = "false") boolean keepAlive
+            @Option String resourceGroupName,
+            @Option String dnsZoneName,
+            @Option String hostname,
+            @Option(description = "The IP to set or it will get the public IP of the current machine") String ip,
+            @Option(defaultValue = "false") boolean keepAlive
     ) {
 
         if (keepAlive && ip != null) {
@@ -92,7 +92,7 @@ public class AzureCommands {
         }
     }
 
-    @ShellMethod("List the DNS Zones")
+    @Command(description = "List the DNS Zones")
     public void azureDnsZoneList() {
 
         for (AzureDnsZone azureDnsZone : cloudAzureService.dnsZoneList()) {
@@ -101,10 +101,10 @@ public class AzureCommands {
 
     }
 
-    @ShellMethod("List the entries in the DNS Zone")
+    @Command(description = "List the entries in the DNS Zone")
     public void azureDnsZoneEntryList(
-            @ShellOption String resourceGroupName,
-            @ShellOption String dnsZoneName
+            @Option String resourceGroupName,
+            @Option String dnsZoneName
     ) {
 
         var azureDnsZone = cloudAzureService.dnsZoneFindByName(resourceGroupName, dnsZoneName);
@@ -119,20 +119,20 @@ public class AzureCommands {
 
     }
 
-    @ShellMethod("Create an Azure key vault")
+    @Command(description = "Create an Azure key vault")
     public void azureKeyVaulCreate(
-            @ShellOption String resourceGroupName,
-            @ShellOption(defaultValue = ShellOption.NULL) String regionName,
-            @ShellOption String keyVaultName
+            @Option String resourceGroupName,
+            @Option String regionName,
+            @Option String keyVaultName
     ) {
         cloudAzureService.keyVaultCreate(resourceGroupName, Optional.ofNullable(regionName), keyVaultName);
     }
 
-    @ShellMethod("List secrets in Azure key vault")
+    @Command(description = "List secrets in Azure key vault")
     public void azureKeyVaulSecretList(
-            @ShellOption String resourceGroupName, //
-            @ShellOption String keyVaultName, //
-            @ShellOption(defaultValue = "false") boolean showValues //
+            @Option String resourceGroupName, //
+            @Option String keyVaultName, //
+            @Option(defaultValue = "false") boolean showValues //
     ) {
 
         AzureKeyVault azureKeyVault = findKeyVaultByNameOrFail(resourceGroupName, keyVaultName);
@@ -149,12 +149,12 @@ public class AzureCommands {
 
     }
 
-    @ShellMethod("Set a secret in Azure key vault")
+    @Command(description = "Set a secret in Azure key vault")
     public void azureKeyVaulSecretSet(
-            @ShellOption String resourceGroupName,
-            @ShellOption String keyVaultName,
-            @ShellOption String secretName,
-            @ShellOption String value
+            @Option String resourceGroupName,
+            @Option String keyVaultName,
+            @Option String secretName,
+            @Option String value
     ) {
 
         AzureKeyVault azureKeyVault = findKeyVaultByNameOrFail(resourceGroupName, keyVaultName);
@@ -163,7 +163,7 @@ public class AzureCommands {
 
     }
 
-    @ShellMethod("List the MariaDB databases")
+    @Command(description = "List the MariaDB databases")
     public void azureMariadbList() {
 
         for (var azureMariadb : cloudAzureService.mariadbList()) {
@@ -172,13 +172,13 @@ public class AzureCommands {
 
     }
 
-    @ShellMethod("Sync local folder to target")
+    @Command(description = "Sync local folder to target")
     public void azureStorageSyncTo(
-            @ShellOption String resourceGroupName,
-            @ShellOption String storageAccountName,
-            @ShellOption String shareName,
-            @ShellOption String sourceFolder,
-            @ShellOption(defaultValue = "") String targetFolder
+            @Option String resourceGroupName,
+            @Option String storageAccountName,
+            @Option String shareName,
+            @Option String sourceFolder,
+            @Option(defaultValue = "") String targetFolder
     ) {
 
         try {
