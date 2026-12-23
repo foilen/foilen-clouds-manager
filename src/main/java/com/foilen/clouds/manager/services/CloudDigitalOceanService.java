@@ -317,6 +317,22 @@ public class CloudDigitalOceanService extends AbstractBasics {
         return newDnsEntries;
     }
 
+    public void dnsSetEntry(DigitalOceanDnsZone dnsZone, RawDnsEntry rawDnsEntry) {
+
+        String domainName = dnsZone.getName();
+        if (!dnsIsSubDomain(domainName, rawDnsEntry.getName())) {
+            throw new CliException("Entry " + rawDnsEntry.getName() + " is not a subdomain of " + domainName);
+        }
+
+        // Replace any existing entries with the same name and type
+        List<RawDnsEntry> toDeleteEntries = dnsZoneEntryList(dnsZone).stream()
+                .filter(it -> StringTools.safeEquals(it.getName(), rawDnsEntry.getName())
+                        && StringTools.safeEquals(it.getType(), rawDnsEntry.getType()))
+                .collect(Collectors.toList());
+        dnsUpdateEntries(dnsZone, toDeleteEntries, List.of(rawDnsEntry));
+
+    }
+
     private String toCname(String name, String domainName) {
         if (StringTools.safeEquals("@", name)) {
             return domainName;

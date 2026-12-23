@@ -106,6 +106,57 @@ docker run -d --restart always  \
     --keep-alive
 ```
 
+# Let's Encrypt
+
+To update the Let's Encrypt certificate in local files using an Azure DNS zone:
+```
+docker run -ti \
+  --rm \
+  --volume /home:/home \
+  --workdir $(pwd) \
+  --user $(id -u) \
+  --env HOME=$HOME \
+  foilen/foilen-clouds-manager lets-encrypt-file-azure \
+    --domain foilen.com \
+    --contactEmail admin@foilen.com \
+    --azureDnsZoneId /subscriptions/xxxxx/resourceGroups/xxxxx/providers/Microsoft.Network/dnszones/foilen.com \
+    --outDirectory /home/user/certs/foilen.com
+```
+
+To update the Let's Encrypt certificate in local files using a DigitalOcean DNS zone:
+```
+docker run -ti \
+  --rm \
+  --volume /home:/home \
+  --workdir $(pwd) \
+  --user $(id -u) \
+  --env HOME=$HOME \
+  --env DIGITALOCEAN_TOKEN=xxxxx \
+  foilen/foilen-clouds-manager lets-encrypt-file-digital-ocean \
+    --domain foilen.com \
+    --contactEmail admin@foilen.com \
+    --digitalOceanDnsZone foilen.com \
+    --outDirectory /home/user/certs/foilen.com
+```
+
+To update the Let's Encrypt certificate directly in Azure (Key Vault + Web App):
+```
+docker run -ti \
+  --rm \
+  --volume /home:/home \
+  --workdir $(pwd) \
+  --user $(id -u) \
+  --env HOME=$HOME \
+  foilen/foilen-clouds-manager lets-encrypt-update-azure \
+    --domain foilen.com \
+    --contactEmail admin@foilen.com \
+    --azureDnsZoneId /subscriptions/xxxxx/resourceGroups/xxxxx/providers/Microsoft.Network/dnszones/foilen.com \
+    --azureKeyVaultId /subscriptions/xxxxx/resourceGroups/xxxxx/providers/Microsoft.KeyVault/vaults/xxxxx \
+    --azureWebappId /subscriptions/xxxxx/resourceGroups/xxxxx/providers/Microsoft.Web/sites/xxxxx
+```
+
+Add `--staging true` to any of these commands to use the Let's Encrypt staging environment.
+
 # All available environments
 
 - FORCE_AZ_CLI_AUTH: If set to true, will force the usage of the Azure CLI credentials. Default to false.

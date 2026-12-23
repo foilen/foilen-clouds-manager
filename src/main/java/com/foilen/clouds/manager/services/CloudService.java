@@ -17,6 +17,8 @@ public class CloudService extends AbstractBasics {
     @Autowired
     private CloudAzureService cloudAzureService;
     @Autowired
+    private CloudDigitalOceanService cloudDigitalOceanService;
+    @Autowired
     private CloudInMemoryService cloudInMemoryService;
 
     private String azureKeyFullName(String namespace, String name) {
@@ -32,6 +34,8 @@ public class CloudService extends AbstractBasics {
         switch (dnsZone.getProvider()) {
             case AZURE:
                 return cloudAzureService.dnsZoneEntryList((AzureDnsZone) dnsZone);
+            case DIGITAL_OCEAN:
+                return cloudDigitalOceanService.dnsZoneEntryList((DigitalOceanDnsZone) dnsZone);
         }
 
         throw new CliException("Unknown provider");
@@ -42,6 +46,9 @@ public class CloudService extends AbstractBasics {
         switch (dnsZone.getProvider()) {
             case AZURE:
                 cloudAzureService.dnsSetEntry((AzureDnsZone) dnsZone, rawDnsEntry.getName(), rawDnsEntry.getType(), Collections.singletonList(rawDnsEntry));
+                return;
+            case DIGITAL_OCEAN:
+                cloudDigitalOceanService.dnsSetEntry((DigitalOceanDnsZone) dnsZone, rawDnsEntry);
                 return;
         }
 
